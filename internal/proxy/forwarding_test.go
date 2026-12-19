@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/meddleware-org/registry-auth-proxy/internal/token"
+	"github.com/meddleware-hq/registry-auth-proxy/internal/token"
 )
 
 // recordingUpstream answers 200 and records the request fields it received. When challenge is true it first

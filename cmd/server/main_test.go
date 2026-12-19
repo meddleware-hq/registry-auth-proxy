@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/meddleware-org/registry-auth-proxy/internal/config"
+	"github.com/meddleware-hq/registry-auth-proxy/internal/config"
 )
 
 // serveOn starts srv on a loopback listener and returns its base URL.

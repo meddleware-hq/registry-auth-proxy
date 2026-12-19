@@ -57,7 +57,7 @@
 
 ## Links
 
-- Source: https://github.com/meddleware-org/registry-auth-proxy
-- Token service: https://github.com/meddleware-org/registry-token-service
+- Source: https://github.com/meddleware-hq/registry-auth-proxy
+- Token service: https://github.com/meddleware-hq/registry-token-service
 - Registry token auth spec: https://distribution.github.io/distribution/spec/auth/token/
 - Security policy: SECURITY.md

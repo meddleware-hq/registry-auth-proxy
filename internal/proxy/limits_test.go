@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/meddleware-org/registry-auth-proxy/internal/token"
+	"github.com/meddleware-hq/registry-auth-proxy/internal/token"
 )
 
 // catalogScope is the scope the stalling upstream offers in its challenge.

@@ -80,7 +80,7 @@ docker run --rm -p 8181:8181 \
   -e CLIENT_ID=registry-browser \
   -e CLIENT_SECRET_FILE=/etc/registry-auth-proxy/client-secret \
   -v /tmp/client-secret:/etc/registry-auth-proxy/client-secret:ro \
-  quay.io/meddleware-org/registry-auth-proxy:latest
+  quay.io/meddleware/registry-auth-proxy:latest
 ```
 
 Then point joxit's `NGINX_PROXY_PASS_URL` at the proxy instead of the registry:
@@ -135,11 +135,11 @@ Images are multi-arch, carry an SBOM + SLSA provenance, and are signed with keyl
 ```bash
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp '^https://github\.com/meddleware-org/registry-auth-proxy/\.github/workflows/docker-publish\.yml@refs/tags/v.*$' \
-  quay.io/meddleware-org/registry-auth-proxy:<tag>
+  --certificate-identity-regexp '^https://github\.com/meddleware-hq/registry-auth-proxy/\.github/workflows/docker-publish\.yml@refs/tags/v.*$' \
+  quay.io/meddleware/registry-auth-proxy:<tag>
 
 # Inspect provenance / SBOM attestations:
-cosign download attestation quay.io/meddleware-org/registry-auth-proxy:<tag>
+cosign download attestation quay.io/meddleware/registry-auth-proxy:<tag>
 ```
 
 ## Building

@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/meddleware-org/registry-auth-proxy/internal/token"
+	"github.com/meddleware-hq/registry-auth-proxy/internal/token"
 )
 
 // TestParseBearerChallenge checks the WWW-Authenticate parser: quoted values with commas and escaped quotes, token values, other schemes and malformed input.

@@ -8,14 +8,14 @@ This policy covers security issues in:
   authorization bypass, request smuggling, header injection, or similar
 - The container image build (`Dockerfile`) — issues arising from the base image or build
   configuration
-- The published images at `quay.io/meddleware-org/registry-auth-proxy` and
+- The published images at `quay.io/meddleware/registry-auth-proxy` and
   `docker.io/meddleware/registry-auth-proxy`
 
 It does not cover:
 
 - The security of the CNCF Distribution registry, Ory Hydra, or Ory Keto themselves
   (report those upstream)
-- The [registry-token-service](https://github.com/meddleware-org/registry-token-service),
+- The [registry-token-service](https://github.com/meddleware-hq/registry-token-service),
   which has its own policy
 - Vulnerabilities in the Go standard library (report to the
   [Go security team](https://go.dev/security))

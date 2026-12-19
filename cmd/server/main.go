@@ -34,9 +34,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/meddleware-org/registry-auth-proxy/internal/config"
-	"github.com/meddleware-org/registry-auth-proxy/internal/proxy"
-	"github.com/meddleware-org/registry-auth-proxy/internal/token"
+	"github.com/meddleware-hq/registry-auth-proxy/internal/config"
+	"github.com/meddleware-hq/registry-auth-proxy/internal/proxy"
+	"github.com/meddleware-hq/registry-auth-proxy/internal/token"
 )
 
 // version is the build version, overridden at link time via

@@ -29,7 +29,7 @@ origin-lock rows only).
 **Deployment status:**
 
 - Release `v0.1.6` = `7928960` (2026-10-09), which is `main` HEAD. The image is
-  `quay.io/meddleware-org/registry-auth-proxy:0.1.6@sha256:d98c347c…1581`. Docker Hub
+  `quay.io/meddleware/registry-auth-proxy:0.1.6@sha256:d98c347c…1581`. Docker Hub
   `meddleware/registry-auth-proxy:0.1.6` and the quay.io tag both resolve to that digest (checked
   2026-10-10), and `config/images.yaml` and the `k8s/clusters/meddleware-org/registry` overlay pin it.
   All deployed images were cosign-verified 2026-10-09 (`bootstrap/images/verify-digests.sh`, 16/16
@@ -38,7 +38,7 @@ origin-lock rows only).
   Ingress). It is an internal cluster service, reached by joxit's nginx in the same namespace; joxit is
   published as `registry-ui.meddleware.co.uk` behind Cloudflare Access.
 - Fix wave 2026-10-18: **0.1.7**, released and deployed 2026-10-18: tag `v0.1.7` = `a3678e4` (fix commit
-  `de46a96`), image `quay.io/meddleware-org/registry-auth-proxy:0.1.7@sha256:150382016712b23b60c991996b5b69293b6dde5f481447d4c0574197ef2f097e`
+  `de46a96`), image `quay.io/meddleware/registry-auth-proxy:0.1.7@sha256:150382016712b23b60c991996b5b69293b6dde5f481447d4c0574197ef2f097e`
   (Docker Hub, same digest). The cosign keyless signature was verified 2026-10-18 against the
   workflow-anchored identity (`docker-publish.yml@refs/tags/v*`, `verify-digests.sh`, 16/16 valid) and the
   rollout (`kubectl apply -k`, registry overlay) succeeded. What this audit says about 0.1.7 is live. on-node route checks after the rollout (2026-10-18, from the release facts; run against the in-cluster service, not re-run by this audit pass): allowed routes answered `200`, write methods `405`, non-routes `404` and non-canonical paths `400`, as the route allowlist (F18) specifies. The 0.1.6 digest `sha256:d98c347c…1581` above is the
@@ -81,7 +81,7 @@ origin-lock rows only).
 
 | Field | Value |
 | --- | --- |
-| Images | `quay.io/meddleware-org/registry-auth-proxy:0.1.7@sha256:150382016712b23b60c991996b5b69293b6dde5f481447d4c0574197ef2f097e`; `docker.io/meddleware/registry-auth-proxy:0.1.7` (same digest; cosign-verified 2026-10-18; superseded 0.1.6 was `sha256:d98c347c…1581`); best-effort mirror on the self-hosted registry |
+| Images | `quay.io/meddleware/registry-auth-proxy:0.1.7@sha256:150382016712b23b60c991996b5b69293b6dde5f481447d4c0574197ef2f097e`; `docker.io/meddleware/registry-auth-proxy:0.1.7` (same digest; cosign-verified 2026-10-18; superseded 0.1.6 was `sha256:d98c347c…1581`); best-effort mirror on the self-hosted registry |
 | Base images | builder `golang:1.26.10-bookworm@sha256:632dff73…a21af` (0.1.9; 0.1.8: `golang:1.26.9-bookworm@sha256:d9c68c2c…641453c`); runtime `scratch` (+ the CA bundle copied from the builder) |
 | Runtime user | `65534:65534` (`USER` in the image; pod `runAsNonRoot`) |
 | Runtime FS | read-only root; no writable mount; the secret mounted read-only at `/etc/registry-auth-proxy` (`CLIENT_SECRET_FILE`) |

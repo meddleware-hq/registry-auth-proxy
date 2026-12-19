@@ -1,4 +1,4 @@
-module github.com/meddleware-org/registry-auth-proxy
+module github.com/meddleware-hq/registry-auth-proxy
 
 go 1.26.6
 

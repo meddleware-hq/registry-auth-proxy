@@ -49,9 +49,9 @@ FROM scratch
 ARG VERSION=dev
 ARG VENDOR="Meddleware"
 ARG DESCRIPTION="Pre-authenticating reverse proxy for the CNCF Distribution registry (joxit UI backend)."
-ARG SOURCE_URL="https://github.com/meddleware-org/registry-auth-proxy"
-ARG DOCUMENTATION_URL="https://github.com/meddleware-org/registry-auth-proxy#readme"
-ARG IMAGE_URL="https://quay.io/meddleware-org/registry-auth-proxy"
+ARG SOURCE_URL="https://github.com/meddleware-hq/registry-auth-proxy"
+ARG DOCUMENTATION_URL="https://github.com/meddleware-hq/registry-auth-proxy#readme"
+ARG IMAGE_URL="https://quay.io/meddleware/registry-auth-proxy"
 
 LABEL org.opencontainers.image.title="registry-auth-proxy" \
       org.opencontainers.image.description="${DESCRIPTION}" \

@@ -45,7 +45,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/meddleware-org/registry-auth-proxy/internal/token"
+	"github.com/meddleware-hq/registry-auth-proxy/internal/token"
 )
 
 // hopByHopHeaders are connection-scoped headers that must not be forwarded by an
