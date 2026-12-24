@@ -16,8 +16,8 @@
 //	PORT                 — HTTP listen port (default: 8181)
 //	UPSTREAM_URL         — Distribution registry base URL (required)
 //	TOKEN_ENDPOINT       — Registry token service GET /token URL (required)
-//	CLIENT_ID            — Hydra client_id for Basic auth to token service (default: registry-browser)
-//	CLIENT_SECRET_FILE   — Path to file containing the Hydra client secret (required)
+//	CLIENT_ID            — the identity provider's client_id for Basic auth to token service (default: registry-browser)
+//	CLIENT_SECRET_FILE   — Path to file containing that client's secret (required)
 //	TOKEN_REFRESH_MARGIN — Evict cached tokens this early before expiry (default: 30s)
 //	LOG_LEVEL            — info | debug | warn | error (default: info)
 package main

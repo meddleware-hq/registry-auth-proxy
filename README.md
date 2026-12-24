@@ -96,7 +96,7 @@ NGINX_PROXY_PASS_URL=http://registry-auth-proxy:8181
 | `PORT` | no | `8181` | HTTP listen port |
 | `UPSTREAM_URL` | **yes** | — | Distribution registry base URL (e.g. `http://registry:5000`); `http` or `https` with a host |
 | `TOKEN_ENDPOINT` | **yes** | — | Registry token service `GET /token` URL (internal; bypasses any public tunnel); `http` or `https` with a host |
-| `CLIENT_ID` | no | `registry-browser` | Hydra `client_id` used for Basic auth to the token service |
+| `CLIENT_ID` | no | `registry-browser` | The identity provider's `client_id` used for Basic auth to the token service |
 | `CLIENT_SECRET_FILE` | **yes** | — | Path to a file containing the client secret (mounted from a Secret; never an inline env var) |
 | `TOKEN_REFRESH_MARGIN` | no | `30s` | Evict cached tokens this long before their stated expiry (a duration, not negative) |
 | `LOG_LEVEL` | no | `info` | `debug \| info \| warn \| error` |
@@ -116,7 +116,7 @@ by the container `HEALTHCHECK` on Docker/Compose; Kubernetes uses its own probes
 
 ## Secret rotation
 
-The `registry-browser` secret lives in Hydra and in the proxy's Secret `registry-auth-proxy-secret`
+The `registry-browser` secret lives in the identity provider and in the proxy's Secret `registry-auth-proxy-secret`
 (key `client-secret`, mounted at `CLIENT_SECRET_FILE`). After a rotation the proxy picks the new value up
 without a restart: when the token service refuses the credentials it re-reads the file and, if it changed,
 retries once. The procedure and the compromise steps are in [SECURITY.md](SECURITY.md#client-secret-rotation-and-compromise).

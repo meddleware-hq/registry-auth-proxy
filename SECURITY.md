@@ -13,7 +13,7 @@ This policy covers security issues in:
 
 It does not cover:
 
-- The security of the CNCF Distribution registry, Ory Hydra, or Ory Keto themselves
+- The security of the CNCF Distribution registry, the identity provider or the policy decision point themselves
   (report those upstream)
 - The [registry-token-service](https://github.com/meddleware-hq/registry-token-service),
   which has its own policy
@@ -98,8 +98,8 @@ controls that bound it are:
   (`k8s/base/registry/origin-lock`). Node-level processes and `hostNetwork` pods share Cilium's `host`
   identity and are not constrained by pod selectors. There is no Ingress for the proxy; the human door is
   `registry-ui`, behind Cloudflare Access.
-- **Client-secret authentication at the token service.** Hydra accepts the exchange only with a
-  valid client secret, and the token service grants only what Keto allows `registry-browser`
+- **Client-secret authentication at the token service.** The identity provider accepts the exchange only with a
+  valid client secret, and the token service grants only what the policy decision point allows `registry-browser`
   (pull on the organisation's repositories and the catalog). The proxy additionally requests only
   read scopes (invariant 4).
 - **Single-node traffic.** On the current one-node cluster the traffic never leaves the host.
@@ -111,20 +111,20 @@ bounded only by the NetworkPolicy, the registry's own Bearer authentication, and
 
 ## Client-secret rotation and compromise
 
-The credential is the `registry-browser` Hydra client secret. It exists in three places that must hold
-the same value: the Hydra client (reconciled by the `hydra-client-setup` Job from
-`hydra-client-secrets`, key `browser-client-secret`), and the proxy's own Kubernetes Secret
-`registry-auth-proxy-secret` (key `client-secret`, mounted as the file `CLIENT_SECRET_FILE`). The
-workspace procedure (`docs/auth/OPERATIONS.md`, "Rotate a client secret") rotates Hydra; the steps
-below add the proxy's side.
+The credential is the secret of the identity provider's `registry-browser` client. It exists in two places that must hold
+the same value: the provider's client (reconciled from the workspace record `registry-client-secrets`, key
+`browser-client-secret`), and the proxy's own Kubernetes Secret `registry-auth-proxy-secret` (key `client-secret`,
+mounted as the file `CLIENT_SECRET_FILE`). In the workspace, `k8s/scripts/rotate-registry-client-secret.sh browser`
+does every step below in this order (`docs/auth/OPERATIONS.md`, "Rotate a client secret"); by hand:
 
-1. Generate the new value (`openssl rand -base64 32`).
-2. Update **both** Secrets with it: `browser-client-secret` in `hydra-client-secrets` and `client-secret`
-   in `registry-auth-proxy-secret` (SOPS source `registry/auth-proxy-secret.enc.yaml`), and apply them.
+1. Generate the new value as 64 hex characters (`openssl rand -hex 32`; a base64 value can contain `+`, which a
+   form-decoded Basic credential loses).
+2. Update **both** records with it: `browser-client-secret` in `registry-client-secrets` and `client-secret`
+   in `registry-auth-proxy-secret` (SOPS source `registry/auth-proxy-secret.enc.yaml`); apply the proxy's Secret.
 3. Wait for the kubelet to refresh the mounted file (it updates a Secret volume in place, normally
    within about a minute; a `subPath` mount would never update, and this deployment does not use one).
-4. Re-run the `hydra-client-setup` Job. It replaces the client, so the **old secret stops working at
-   once**.
+4. Reconcile the provider's client (`keycloak-live.sh realm` in the workspace today). It replaces the client's
+   secret, so the **old secret stops working at once**.
 
 What the proxy does: tokens already cached keep working until they expire. The first token request after
 step 4 is refused by the token service (`401`); the proxy then **re-reads `CLIENT_SECRET_FILE`, and if the
@@ -137,7 +137,7 @@ deployment/registry-auth-proxy`. Confirm with the `platform-probe` catalogue che
 
 **Compromise** of the secret (it is read-only identity material, but it mints pull tokens): do steps 1–4
 immediately with the new value, treat step 3 as complete only when the pod can read the new file, then
-review the token service and registry access logs for the period. There is no overlap window: Hydra
+review the token service and registry access logs for the period. There is no overlap window: the provider
 holds one secret per client, so the old value dies in step 4. No rotation cadence is fixed and no last
 rotation date is recorded in this repository; the rehearsal and cadence are maintainer tasks
 (`OPERATOR_TASKS.md`).

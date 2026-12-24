@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - CI: the green-CI read is pinned to the web-foundation commit that refuses a tag on a commit that is not on main, even when the CI fallback would pass (workspace FU-0361).
 - CI: a release reads the green CI result instead of running CI again; the private-registry mirror job is removed (the private registry is filled on the node).
+- Docs and help text name the identity provider and the policy decision point generically instead of Ory Hydra and Keto (removed from the platform, workspace D216); the rotation steps follow the current procedure (the `registry-client-secrets` record, a 64-hex value, `rotate-registry-client-secret.sh browser`).
 
 ## [0.1.14] - 2026-12-19
 
